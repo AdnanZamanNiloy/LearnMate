@@ -1,0 +1,17 @@
+{% extends 'base/main.html' %}
+
+{% block content %}
+<div class="profile-container">
+    <h1>@{{user.username}}</h1>
+    
+    <div class="user-activity">
+        <h3>Recent Messages</h3>
+        {% for message in room_messages %}
+            <div class="message-item">
+                <small>{{message.created|timesince}} ago in "{{message.room.name}}"</small>
+                <p>{{message.body}}</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

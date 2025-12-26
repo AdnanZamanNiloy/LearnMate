@@ -1,0 +1,47 @@
+{% extends 'base/main.html' %}
+
+{% block content %}
+<div class="home-container">
+    <div class="sidebar">
+        <h3>Topics</h3>
+        <div class="topics-list">
+            <a href="{% url 'home' %}">All</a>
+            {% for topic in topics %}
+                <a href="{% url 'home' %}?q={{topic.name}}">{{topic.name}}</a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="main-content">
+        <h2>Study Rooms ({{room_count}})</h2>
+        <a href="{% url 'create-room' %}">Create Room</a>
+        
+        <div class="rooms-list">
+            {% for room in rooms %}
+                <div class="room-card">
+                    <a href="{% url 'room' room.id %}">
+                        <h3>{{room.name}}</h3>
+                    </a>
+                    {% if request.user == room.host %}
+                        <a href="{% url 'update-room' room.id %}">Edit</a>
+                        <a href="{% url 'delete-room' room.id %}">Delete</a>
+                    {% endif %}
+                    <p>@{{room.host.username}}</p>
+                    <small>{{room.topic.name}}</small>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="activity-feed">
+        <h3>Recent Activity</h3>
+        {% for message in room_messages %}
+            <div class="activity-item">
+                <small>@{{message.user}} {{message.created|timesince}} ago</small>
+                <p>replied to "{{message.room}}"</p>
+                <p>{{message.body}}</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

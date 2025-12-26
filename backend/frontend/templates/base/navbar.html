@@ -1,0 +1,14 @@
+<nav>
+    <div class="container">
+        <a href="{% url 'home' %}"><h1>LearnMate</h1></a>
+        
+        <div class="nav-links">
+            {% if request.user.is_authenticated %}
+                <a href="{% url 'user-profile' request.user.id %}">Profile</a>
+                <a href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>

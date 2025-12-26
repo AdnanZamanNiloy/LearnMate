@@ -1,0 +1,196 @@
+.room-page {
+  padding: 2rem 0;
+}
+
+.room-layout {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 2rem;
+}
+
+.room-info {
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+
+.room-info-header {
+  margin-bottom: 2rem;
+}
+
+.room-topic-badge {
+  display: inline-block;
+  padding: 0.375rem 0.875rem;
+  background: var(--primary);
+  color: white;
+  border-radius: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.room-name {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.room-description {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.room-host-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--background);
+  border-radius: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.label {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.host-link {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.host-link:hover {
+  color: var(--primary);
+}
+
+.room-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.participants-section h3 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.messages-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.messages-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.messages-header h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.messages-header span {
+  color: var(--text-secondary);
+}
+
+.messages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.message {
+  padding: 1.25rem;
+}
+
+.message-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.message-user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.username {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.username:hover {
+  color: var(--primary);
+}
+
+.message-time {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.delete-btn {
+  padding: 0.375rem 0.875rem;
+  background: transparent;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  border-radius: 0.375rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: all 0.3s ease;
+}
+
+.delete-btn:hover {
+  background: var(--danger);
+  color: white;
+}
+
+.message-body {
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.message-form {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.empty-messages {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: var(--text-secondary);
+}
+
+.login-prompt {
+  padding: 2rem;
+  text-align: center;
+  background: var(--surface);
+}
+
+.login-prompt a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+  .room-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .room-info {
+    position: static;
+  }
+}

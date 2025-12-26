@@ -1,0 +1,30 @@
+{% extends 'base/main.html' %}
+
+{% block content %}
+<div class="room-container">
+    <h1>{{room.name}}</h1>
+    <p>{{room.description}}</p>
+    
+    <div class="room-messages">
+        {% for message in room_messages %}
+            <div class="message">
+                <small>@{{message.user}} {{message.created|timesince}} ago</small>
+                {% if request.user == message.user %}
+                    <a href="{% url 'delete-message' message.id %}">Delete</a>
+                {% endif %}
+                <p>{{message.body}}</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% if request.user.is_authenticated %}
+    <div class="comment-form">
+        <form method="POST">
+            {% csrf_token %}
+            <textarea name="body" placeholder="Write your message..."></textarea>
+            <button type="submit">Send</button>
+        </form>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
